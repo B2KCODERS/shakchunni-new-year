@@ -8,18 +8,26 @@
 <style>
 :root{--pink:#ff5da8;--soft:#ffd8e9}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;min-height:100vh;color:#fff;background:radial-gradient(ellipse at 50% 0,#4b1230 0,#210a19 48%,#10040d 100%);font-family:Georgia,serif;overflow-x:hidden}
 main{max-width:900px;margin:auto;padding:24px 16px 60px;position:relative;z-index:1}
 header{text-align:center;padding:18px 0}
 .kicker{font:600 11px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#ffc0da}
 h1{font-weight:normal;font-size:clamp(40px,8vw,76px);line-height:1.05;margin:14px 0 0;text-shadow:0 0 12px #ff4e9b,0 0 35px #ff1682}
 .year{font:900 clamp(65px,13vw,110px)/1 Arial,sans-serif;color:var(--pink);text-shadow:0 0 9px #fff,0 0 34px #ff1682;margin:8px 0 16px}
-.photos{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:740px;margin:28px auto;align-items:center}
-.frame{background:#fff;padding:8px 8px 30px;margin:0;box-shadow:0 12px 35px #0009;transform:rotate(-3deg);animation:float 5s ease-in-out infinite}
-.frame:nth-child(2){transform:rotate(3deg);animation-delay:-2.5s}
-.frame img{width:100%;height:clamp(220px,42vw,380px);object-fit:cover;object-position:center 35%;display:block}
-.frame figcaption{text-align:center;color:#7e3155;font-style:italic;padding-top:7px}
 h2{text-align:center;font:900 clamp(39px,10vw,86px)/1 Arial,sans-serif;letter-spacing:.02em;color:#ff6cab;text-shadow:0 0 8px #fff,0 0 24px #ff1682;overflow-wrap:anywhere;margin:25px 0}
+.section-title{font:normal clamp(25px,6vw,38px) Georgia,serif;text-align:center;color:#ffd8e9;margin:34px 0 16px;text-shadow:0 0 15px #ff4e9b}
+.gallery-wrap{margin:24px auto 36px}
+.gallery-hint{text-align:center;color:#ffc0da;font:13px Arial,sans-serif;margin:0 0 12px}
+.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 8px 22px;overscroll-behavior-x:contain;scrollbar-color:#ff5da8 #351025;scrollbar-width:thin}
+.frame{flex:0 0 min(78%,330px);scroll-snap-align:center;background:#fff;padding:8px 8px 30px;margin:8px 0;box-shadow:0 12px 35px #0009;transform:rotate(-2deg);animation:float 5s ease-in-out infinite}
+.frame:nth-child(2){transform:rotate(2deg);animation-delay:-2s}
+.frame:nth-child(3){transform:rotate(-1deg);animation-delay:-3s}
+.frame img{width:100%;height:clamp(300px,85vw,390px);object-fit:cover;object-position:center 35%;display:block}
+.frame figcaption{text-align:center;color:#7e3155;font-style:italic;padding-top:8px}
+.video-card{max-width:520px;margin:0 auto 8px;padding:12px;border:1px solid #ff8abb66;border-radius:22px;background:#ffffff0b;box-shadow:0 0 35px #ff16821c}
+.video-card video{display:block;width:100%;max-height:520px;object-fit:contain;background:#090309;border-radius:14px}
+.memories{text-align:center;color:#ffb6d4;font:bold clamp(27px,7vw,42px) Georgia,serif;margin:14px 0 34px;text-shadow:0 0 15px #ff1682}
 .note{max-width:720px;margin:auto;padding:clamp(20px,5vw,38px);border:1px solid #ff8abb66;border-radius:22px;background:#ffffff0b;box-shadow:0 0 35px #ff16821c;text-align:center}
 .note p{font-size:clamp(17px,3vw,21px);line-height:1.65;color:#ffe5f0;margin:0 0 16px}
 .note .soft{color:#ff9ac7;font-style:italic}
@@ -27,14 +35,15 @@ button{border:1px solid #ffacd0;border-radius:999px;padding:13px 20px;background
 button:focus-visible{outline:3px solid white;outline-offset:4px}
 #secret{display:none;color:#ffd2e5;font-size:clamp(22px,5vw,34px);text-shadow:0 0 15px #ff4e9b;margin-top:20px}
 #secret.show{display:block;animation:pop .5s ease both}
-.music-note{font:13px Arial,sans-serif;color:#ffc5dc;text-align:center;margin:20px auto 8px;max-width:520px}.music-player{display:block;width:min(100%,440px);margin:10px auto 0;filter:drop-shadow(0 0 12px #ff4e9b55)}
+.music-note{font:13px Arial,sans-serif;color:#ffc5dc;text-align:center;margin:20px auto 8px;max-width:520px}
+.music-player{display:block;width:min(100%,440px);margin:10px auto 0;filter:drop-shadow(0 0 12px #ff4e9b55)}
 footer{text-align:center;color:#ffc0da;font-style:italic;font-size:18px;margin-top:30px}
 .heart{position:fixed;bottom:-35px;z-index:0;color:#ff5ca7;pointer-events:none;animation:rise linear forwards;text-shadow:0 0 12px #ff1682}
 @keyframes rise{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
 @keyframes float{0%,100%{translate:0 0}50%{translate:0 -9px}}
 @keyframes pop{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:scale(1)}}
-@media(max-width:560px){main{padding-top:12px}.photos{gap:10px}.frame{padding:5px 5px 23px}.frame img{height:245px}.frame figcaption{font-size:13px}.note{border-radius:16px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+@media(max-width:560px){main{padding-top:12px}.frame{padding:6px 6px 25px}.frame img{height:330px}.note{border-radius:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -46,13 +55,28 @@ footer{text-align:center;color:#ffc0da;font-style:italic;font-size:18px;margin-t
   <div class="kicker">Wishing you a year full of peace, smiles and good things</div>
 </header>
 
-<section class="photos" aria-label="Two saved photos">
-  <figure class="frame"><img src="portrait-1.jpg" alt="A saved portrait"><figcaption>A lovely memory ♡</figcaption></figure>
-  <figure class="frame"><img src="portrait-2.jpg" alt="Another saved portrait"><figcaption>That beautiful smile ♡</figcaption></figure>
+<section class="gallery-wrap" aria-label="Three saved photos">
+  <h2>Our Little Moments ♡</h2>
+  <p class="gallery-hint">Swipe to see each memory →</p>
+  <div class="gallery">
+    <figure class="frame"><img src="memory-1.webp" alt="A lovely shared memory"><figcaption>A lovely memory ♡</figcaption></figure>
+    <figure class="frame"><img src="memory-2.webp" alt="A beautiful moment"><figcaption>That beautiful smile ♡</figcaption></figure>
+    <figure class="frame"><img src="memory-3.webp" alt="One more precious memory"><figcaption>A moment to keep ♡</figcaption></figure>
+  </div>
+</section>
+
+<section aria-label="A video memory">
+  <h3 class="section-title">A little video, just for you</h3>
+  <div class="video-card">
+    <video controls playsinline preload="metadata">
+      <source src="our-video.mp4" type="video/mp4">
+      Your browser does not support video playback.
+    </video>
+  </div>
+  <div class="memories">Memories... 🥹❤️</div>
 </section>
 
 <h2>SHAKCHUNNI</h2>
-
 <section class="note">
   <p>Hey, Shakchunni. ❤️</p>
   <p>Happy New Year 2027.</p>
@@ -65,7 +89,6 @@ footer{text-align:center;color:#ffc0da;font-style:italic;font-size:18px;margin-t
   <button id="surprise" type="button">One last little wish 💌</button>
   <div id="secret">May this year bring you the happiness you deserve. ✨❤️</div>
 </section>
-
 <div class="music-note" id="musicNote">A little Bengali music for the moment ♡<audio class="music-player" controls preload="none"><source src="o-piya-re-piya.mp3" type="audio/mpeg">Your browser does not support audio playback.</audio><span>Tap play when you’re ready to listen.</span></div>
 <footer>Made with warmth, respect and a little bit of mischief. ♡</footer>
 </main>
@@ -79,7 +102,7 @@ function heart(){
  el.style.animationDuration=(5+Math.random()*5)+'s';
  document.body.appendChild(el);setTimeout(()=>el.remove(),10500);
 }
-setInterval(heart,430);
+setInterval(heart,650);
 document.getElementById('surprise').addEventListener('click',()=>{
  document.getElementById('secret').classList.add('show');
  for(let i=0;i<18;i++)setTimeout(heart,i*70);
